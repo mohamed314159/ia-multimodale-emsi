@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC PC-103 (Aqua 30)
+
+CODE P21
+Voyant : orange clignotant.
+Symptôme : vibrations supérieures à 7 mm/s.
+Cause probable : désalignement de l'accouplement.
+Action corrective : réaligner l'accouplement au comparateur.
+Pièce de rechange : référence AC-30.
+
+CODE P22
+Voyant : rouge fixe.
+Symptôme : absence de débit au refoulement.
+Cause probable : pompe désamorcée.
+Action corrective : réamorcer la pompe et purger l'air.
+Pièce de rechange : référence JT-30.

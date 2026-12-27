@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC CB-203 (Incline 400)
+
+CODE C21
+Voyant : rouge fixe.
+Symptôme : recul de la bande à l'arrêt.
+Cause probable : antidévireur usé.
+Action corrective : remplacer l'antidévireur.
+Pièce de rechange : référence AD-40.
+
+CODE C22
+Voyant : orange clignotant.
+Symptôme : accumulation de produit sous la bande.
+Cause probable : racleur usé.
+Action corrective : remplacer la lame du racleur.
+Pièce de rechange : référence RA-40.

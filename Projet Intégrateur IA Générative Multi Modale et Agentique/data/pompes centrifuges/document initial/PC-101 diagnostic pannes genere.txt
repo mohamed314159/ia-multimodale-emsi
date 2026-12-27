@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC PC-101 (Hydra 50)
+
+CODE P01
+Voyant : rouge fixe.
+Symptôme : fuite au niveau de l'arbre.
+Cause probable : garniture mécanique usée.
+Action corrective : remplacer la garniture mécanique.
+Pièce de rechange : référence GM-50.
+
+CODE P02
+Voyant : orange clignotant.
+Symptôme : bruit de graviers et débit instable.
+Cause probable : cavitation à l'aspiration.
+Action corrective : ouvrir la vanne d'aspiration et nettoyer la crépine.
+Pièce de rechange : référence CR-50.

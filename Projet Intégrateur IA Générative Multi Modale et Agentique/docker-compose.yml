@@ -1,0 +1,93 @@
+# Bases seules (développement)        : docker compose up -d
+# Toute l'application                  : docker compose --profile app up -d --build
+# Bots, une fois les jetons dans .env  : docker compose --profile app --profile bots up -d
+# MinIO et MLflow (facultatifs)        : docker compose --profile suivi up -d
+
+x-app: &app
+  image: maintidoc-app
+  build: .
+  env_file: .env
+  environment: &env
+    QDRANT_URL: http://qdrant:6333
+    PG_HOST: postgres
+    PG_PORT: "5432"
+    MCP_HOST: 0.0.0.0
+    MCP_URL: http://mcp:23000/mcp
+    API_URL: http://api:8000
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    SURVEILLANCE_SONDAGE: "1"
+  volumes: ["./data:/app/data", "./modeles:/app/modeles", "hf:/root/.cache/huggingface"]
+  restart: unless-stopped
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: ["qdrant:/qdrant/storage"]
+    mem_limit: 512m
+    restart: unless-stopped
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-postgres}
+      POSTGRES_DB: ${PG_DATABASE:-maintidoc}
+    ports: ["127.0.0.1:${PG_PORT:-5434}:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DATABASE:-maintidoc}"]
+      interval: 5s
+      retries: 12
+    mem_limit: 256m
+    restart: unless-stopped
+
+  mcp:
+    <<: *app
+    profiles: [app]
+    command: python serveur_mcp.py
+    depends_on: {postgres: {condition: service_healthy}}
+  api:
+    <<: *app
+    profiles: [app]
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {postgres: {condition: service_healthy}, qdrant: {condition: service_started}, mcp: {condition: service_started}}
+  web:
+    <<: *app
+    profiles: [app]
+    command: streamlit run app.py --server.address 0.0.0.0 --server.headless true
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+  telegram:
+    <<: *app
+    profiles: [bots]
+    command: python -m bots.telegram_bot
+  discord:
+    <<: *app
+    profiles: [bots]
+    command: python -m bots.discord_bot
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    profiles: [suivi]
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-maintidoc}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: ["minio:/data"]
+    mem_limit: 256m
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.22.0
+    profiles: [suivi]
+    command: mlflow server --host 0.0.0.0 --port 5000 --workers 1 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artefacts
+    ports: ["127.0.0.1:5001:5000"]
+    volumes: ["mlflow:/mlflow"]
+    mem_limit: 512m
+
+volumes:
+  qdrant:
+  postgres:
+  hf:
+  minio:
+  mlflow:

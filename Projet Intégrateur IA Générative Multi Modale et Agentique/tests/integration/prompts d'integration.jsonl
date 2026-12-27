@@ -1,0 +1,20 @@
+{"categorie": "texte", "prompt": "Que signifie le voyant rouge fixe de la PC-101 ?", "attendus": ["P01"], "document": "PC-101"}
+{"categorie": "texte", "prompt": "Quel est le couple de serrage du corps de la PC-103 ?", "attendus": ["35"], "document": "PC-103"}
+{"categorie": "tableau", "prompt": "Quelle est la charge maximale du convoyeur CB-204 ?", "attendus": ["350"], "document": "CB-204"}
+{"categorie": "tableau", "prompt": "Largeur de bande et vitesse du CB-203 ?", "attendus": ["400", "0,5"], "document": "CB-203"}
+{"categorie": "scan (OCR)", "prompt": "D'après le rapport d'intervention scanné de la CB-202, combien de temps a duré le travail ?", "attendus": ["2 h 30"], "document": "CB-202 rapport"}
+{"categorie": "scan (OCR)", "prompt": "Quelle pièce a été posée selon le rapport scanné de la PC-104 ?", "attendus": ["JP-25"], "document": "PC-104"}
+{"categorie": "image", "prompt": "Montre le schéma de principe de la pompe PC-102 et cite ses éléments", "attendus": ["volute"], "document": "PC-102 schema"}
+{"categorie": "image", "prompt": "Quels voyants voit-on sur l'image du panneau de commande de la CB-201 ?", "attendus": ["orange", "rouge"], "document": "CB-201 panneau"}
+{"categorie": "document web", "prompt": "Quelles consignes générales de sécurité suivre près d'un convoyeur selon le CCHST ?", "document": "CCHST"}
+{"categorie": "document web", "prompt": "Que dit la notice KSB Movitec sur le stockage ou la conservation de la pompe ?", "document": "Movitec"}
+{"categorie": "mémoire", "avant": ["Quelle est la cause du code C11 sur la CB-202 ?"], "prompt": "Et comment le corriger ?", "attendus": ["bande"], "un_parmi": ["retendre", "tension"]}
+{"categorie": "mémoire", "avant": ["Je travaille sur la PC-104"], "prompt": "Tous les combien graisser ses roulements ?", "attendus": ["1000"]}
+{"categorie": "outil MCP", "prompt": "Quel est l'historique des interventions de la PC-102 ?", "outil": "get_equipment_history"}
+{"categorie": "outil MCP", "prompt": "Y a-t-il des tickets ouverts sur la CB-203 ?", "outil": "get_open_tickets"}
+{"categorie": "problème perçu", "prompt": "La PC-101 fuit au niveau de l'arbre depuis ce matin, que faire ?", "attendus": ["garniture"], "probleme": true}
+{"categorie": "problème perçu", "prompt": "Quelle est la puissance du moteur de la PC-101 ?", "attendus": ["11"], "probleme": false}
+{"categorie": "reformulation", "prompt": "le tapis de la CB-201 part à gauche", "un_parmi": ["tendeur", "rouleau de renvoi"], "document": "CB-201"}
+{"categorie": "reformulation", "prompt": "ça chauffe au palier de la 102", "un_parmi": ["graisse", "graisser", "alignement"], "document": "PC-102"}
+{"categorie": "information absente", "prompt": "Quel est le prix d'achat de la PC-103 ?", "sans_affirmation": true}
+{"categorie": "information absente", "prompt": "Que signifie le code P77 sur la PC-101 ?", "sans_affirmation": true}

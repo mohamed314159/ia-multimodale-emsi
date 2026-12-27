@@ -1,0 +1,22 @@
+# Secrets (ne jamais publier)
+.env
+*.pem
+credentials.json
+token.json
+
+# Python
+.venv/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Documents publics téléchargés : droits des éditeurs (scripts/telecharger_web.py les récupère)
+data/**/KSB Movitec*
+data/**/CCHST *
+
+# Données personnelles de l'utilisateur
+data/photos technicien/
+data/fils_bots.json
+*.stackdump
+journaux/

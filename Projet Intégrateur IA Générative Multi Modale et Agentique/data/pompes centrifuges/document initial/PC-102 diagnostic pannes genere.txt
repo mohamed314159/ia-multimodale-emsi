@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC PC-102 (Hydra 80)
+
+CODE P11
+Voyant : orange fixe.
+Symptôme : température du palier supérieure à 85 °C.
+Cause probable : manque de graisse dans le palier.
+Action corrective : graisser le palier et contrôler l'alignement.
+Pièce de rechange : référence RL-80.
+
+CODE P12
+Voyant : rouge clignotant.
+Symptôme : déclenchement du relais thermique.
+Cause probable : surcharge du moteur.
+Action corrective : mesurer l'intensité et libérer la roue.
+Pièce de rechange : référence RT-32.

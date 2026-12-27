@@ -1,0 +1,11 @@
+.env
+.git
+.venv
+**/__pycache__
+data
+modeles
+Supports de cours
+Raisonnement Claude
+Livrables de notes
+*.ipynb
+journaux

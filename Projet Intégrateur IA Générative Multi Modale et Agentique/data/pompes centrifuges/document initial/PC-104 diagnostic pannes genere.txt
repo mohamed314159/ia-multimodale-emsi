@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC PC-104 (Chimio 25)
+
+CODE P31
+Voyant : rouge clignotant.
+Symptôme : corrosion et suintement du corps.
+Cause probable : joint incompatible avec le produit.
+Action corrective : monter un joint en PTFE.
+Pièce de rechange : référence JP-25.
+
+CODE P32
+Voyant : orange fixe.
+Symptôme : baisse progressive de la pression.
+Cause probable : roue érodée.
+Action corrective : contrôler et remplacer la roue.
+Pièce de rechange : référence RO-25.

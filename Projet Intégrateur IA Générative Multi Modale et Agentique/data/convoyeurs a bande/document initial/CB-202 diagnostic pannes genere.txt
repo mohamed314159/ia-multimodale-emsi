@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC CB-202 (Trans 800)
+
+CODE C11
+Voyant : orange fixe.
+Symptôme : patinage de la bande sur le tambour.
+Cause probable : tension de bande insuffisante.
+Action corrective : retendre la bande à la valeur nominale.
+Pièce de rechange : référence TB-80.
+
+CODE C12
+Voyant : rouge clignotant.
+Symptôme : échauffement du réducteur.
+Cause probable : niveau d'huile trop bas.
+Action corrective : compléter l'huile du réducteur.
+Pièce de rechange : référence HR-220.

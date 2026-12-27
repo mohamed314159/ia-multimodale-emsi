@@ -1,0 +1,44 @@
+[
+ {
+  "reranker": "aucun (fusion RRF)",
+  "questions": 128,
+  "nDCG@5": 0.74,
+  "MRR@10": 0.678,
+  "ms_par_question": 0
+ },
+ {
+  "reranker": "initial (mMiniLM)",
+  "questions": 128,
+  "nDCG@5": 0.946,
+  "MRR@10": 0.91,
+  "ms_par_question": 2024
+ },
+ {
+  "reranker": "adapté v1",
+  "questions": 128,
+  "nDCG@5": 0.892,
+  "MRR@10": 0.957,
+  "ms_par_question": 2026
+ },
+ {
+  "reranker": "aucun, même échantillon",
+  "questions": 40,
+  "nDCG@5": 0.727,
+  "MRR@10": 0.654,
+  "ms_par_question": 0
+ },
+ {
+  "reranker": "adapté, même échantillon",
+  "questions": 40,
+  "nDCG@5": 0.901,
+  "MRR@10": 0.963,
+  "ms_par_question": 2025
+ },
+ {
+  "reranker": "Azure gpt-4.1-mini",
+  "questions": 40,
+  "nDCG@5": 0.945,
+  "MRR@10": 0.875,
+  "ms_par_question": 1369
+ }
+]

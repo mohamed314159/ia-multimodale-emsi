@@ -1,0 +1,113 @@
+Infrastructure Qdrant PostgreSQL MinIO, MLflow, Docker compose
+Orchestration agentique: Langgraph -Rag multimodal (recherche texte, recherche image, Fusion et reranking) - Modèle vision language (VLM) Qwen2.5-VL (à poids ouvert) Analyse d'image et generation de reponses -Outils MCP (maintenance) Historique équipements, Tickets avec validation humaine
+API et sécurité: FASTAPI Authentication, Autorisation, Gestion de sessions
+Clients utilisateurs Web Streamlit, Telegram Bot, Discord Bot, Techniciens Maintenance
+=MAINTiDOC Architecture - Assistant documentaire multimodal et agentic pour la mainteance
+
+etape 1
+dans mon dossier data j'ai besoins de 2 familles d'équipements donc on va faire 2 dossier, on fera des recherches web pour quelques documents mais la grande part sera généré (ne separe pas généré et recherché sur web en 2 dossiers, tu peux écrire genere dans le nom du document genere a la limite et ça n'influencera pas le reste)
+l'outils doit les rendre en pdf si ce n'est pas pdf
+donc un dossier conversion à l'interieur de chaque famille, chacun des 2 dossiers aura donc cces documents initials donc un dossier document initial
+
+établir une stratégie de découpage en conservant les métadonnée (au cas ou qdrant possède un filtre de métadonnée comme weaviate)
+
+Où stocker les découpages ? Dans un dossier document découpé je demanderai alors à claude le format (extension) adapté, surement pas .pdf
+
+Générer les embeddings qui vont être stocké dans pg vector, (BGE-M3)
+
+Coder langchain programme langchain en étant à jour avec ce qui marche et les nouveauté
+ une api fast api et une interface streamlit
+
+Dossier "Livrables de notes" contenant les livrables demandés mais seulement ceux dont l'application peut continuer d'exister si on les supprimer
+mettre un fichier contenant une redaction minimal pour décrire:
+Note de cadrage et architecture
+Pipeline documentaire
+index Qdrant et métadonnées (tu indiques où ça se situe car c'est impossible de citer tout)
+API Fast API et chaine rag (aussi)
+Rapport de test documentaires et d'accés
+
+
+Etape 2
+On a utilisé azure je suppose pour le "vlm à poids ouvert" et il est dans env cité sous un autre terme
+encoder multilingue compatible avec CLIP pour indexer les schémas et figures
+
+dans la partie retrieval 
+les differents liste mais je pense qu'on en a pas plus que 1 de retrieved doivent être fusionné, et on a appliqué le reranking avec modele azure,
+Sortie structuré lu
+"Livrables de notes"
+Module d'analuse d'image avec VLM
+pipeline RAG Multimodale
+jeu de donnée d'adaptation
+reranker adapté et versionné (Les documents qui indique "localisé" sont ceux qui indiquent l'emplacement de la chose et ne contient rien et doivent être placé dans un dossier à l'interieur de livrable "Localisation des livrables")
+Rapport comparatif des métriques 
+
+Etape3
+MCP
+graphe d'état
+serveur mcp
+exposer get_equipement et create ticket
+integrer client mcp
+generer brouillons de ticket
+interrompre le workflow
+prevenir les doublons
+
+les images labelisé par clip ne sont pas veridique, à chaque fois que le technicien va retrieve des documents, le workflow agentic doit preciser au technicien comment clip a labeliser chaque image incluse comme dans la rédaction de la réponse et le technicien doit corriger à clip la labelisation, faire une interface qui selectionne l'image affiche un form à côté avec label: key:value de  image et fait une hover pour changer le value du label de l'image, je ne sais pas si on peut faire la meme chose pour texte, parmi les métadata du texte ajouté des labels sous format key value pour indiquer des notes de maintenance
+le pipeline d'indexation doit être refait à chaque fois qu'un document integre le dossier, ça doit être detecté automatiquement
+La partie generation de ticket à partir de documents, "un bouton pour generer le ticket associé au probleme de mainteance perçu par l'ia, bouton: ajouter un probleme de maintenance". Je m'explique: Dans l'appli on a le chat  du llm, si on descend on a une ligne qui sépare 2 listes: les problemes perçu par l'ia, probleme perçu par l'expertise du technicien à côté de chaque probleme on a un bouton généré ticker adequat
+les doublons de tickets supprimé automatiquement, fonction de suppression (probleme et tickets)
+
+"Livrables de notes"
+Workflow langgraph documenté
+Serveur mcp de démonstration
+Client mcp integré
+Génération de brouillons de tickets
+Validation humaines et contrôle d'accés
+Demonstration de bout en bout (ceci est un grand livrable)
+
+Etape4
+bot telegram et bot discord
+On choisira donc un chat précis d'une personne dans ces deux canaux (telegram et discord) qui sera le chat de message prive avec le bot ou une conversation avec une personne ou un groupe
+ceci fonctionnera comme si ce qui est envoyé la bas est envoyé dans le chat du llm et donc le format doit être adapté à chaque plateforme, (commande discord ou bouton clique) meme chose pour telegramme
+autoriser que moi (mettre la possibilité de donner l'accés aux autres aux bots après)
+Deployement d'application, étape de déploiement adequat sur github
+Deployement de l'application sur docker
+Dossier tests contenant dossier les prompts Test d'injections, Test d'integration, à chercher sur internet et à générer, la plus part est à générer, l'appli doit passer les tests si elle ne passe pas les test,
+à l'interieur du dossier test mettre un dossier prompt d'injections avec à l'interieur document prompt d'injection et resultat prompt d'injection, bilan du test,
+faire la meme chose pour l'integration
+ne change rien suivant le resultat juste dis moi ici que certains test ne sont pas valides
+Dans le dossier un test un nouveau dossier "latence, qualité des citations, sécutité et ressouces" celui-ci évaluera 150 prompts
+
+"Livrables de notes"
+Bot telegram et Bot discord
+Backend Integré avec gestion des entités
+Docker Compose et guide d'installation
+tests automatisés et scénarios de sécurité
+Rapport d'évaluation et de performances
+Documentation et utilisateur et technique
+Démonstration et soutenance final fichier pptx
+
+Ma description a beaucoup dérivé, enlèves donc le projet actuel du repos ia multimodale emsi et fait repository à part "projet integrateur multimodale version non final 1"
+
+tu dois obligatoirement suivre les instructions technique specifié dans file:///C:/Users/user/Desktop/Classroom/IA%20G%C3%A9n%C3%A9rative%20Multi%20Modale%20-%20Mohamed%20YOUSSFI/2026-10-22%20-%20Projet%20Int%C3%A9grateur%20IA%20G%C3%A9n%C3%A9rative%20Multi%20Modale%20et%20Agentique/Projet%20IA%20Ge%CC%81ne%CC%81rative%20Multi-Modale.pdf le pdf de 154 pages contenant le code, fait un pdf equivalent dans mon desktop meme style détaillant ce qui a été fait respectivement pour chaque choses vu dans le pdf, je ne lirai pas ce pdf ni les autres du meme style, mais je dois comprendre mon projet, pas obligé de suivre tout au milimetre prés mais la plus grande partie 
+en additiant du pdf equivalent fait un .md Guide final exactement avec les specificité indiqué dans la section application intelligente (je pense que j'ai dit qu'on pouvoir copier coller le code dans les fichier et executé les etapes et on doit avoir le meme livrable que tu me donneras sans erreur à débuguer)
+
+Modification des spécifications du projet mainti doc
+Le technicien peut envoyer une photo dans le chat dont clip labelisera et indexera embediing et qui va être aussi subi à la correction par le technicien à la fin
+la question et la photos apparteneront au prompt, la question pourra faire référence à la photo
+Comme cité avant, le systeme reformulera le prompts pour pouvoir matcher les labels cité dans les document et images qui sont vectorisés, 
+Lors de l'embeddings des documents un petit tour des labels pour supprimer les labels ayant des sens similaires, les labels ne remplace pas la recherche semantique mais l'aide partiellement
+
+Un OCR doit être implémenté
+
+Découper en sprints le guide final doit aussi aller sprint par sprint et un push après chaque sprint
+contrôle d'accés et approbation car pas seulement le technicien qui utilise l'appli
+La gestion des roles doit être mis en place à la toute fin pour ne pas empecher l'execution de l'application, 
+Un role doit alimenter la base de donnée vectorielle
+Le technicien ne peut donc pas alimenter la base de donnée
+le role ne sera chargé que de remplir le dossier et de le visualiser dans un interface graphique airgonomique
+Il faut ajouter l'ocr avant de traiter les documents scannés
+
+Histoire
+Le llm n'arrêtait pas de corriger les mêmes labels sans cesse, et le modele ne donnait pas le même diagnostic que le technicien donnait, le technicien fait true sur des choses et le modele fait false le technicien detecte anomalie de type x le modele detecte de type y, le modele générait des tickets de types x avec des des description xi le modele
+
+Il faut que j'affine ma description pour le format caractéristique true false sur pydantic et jsonl 

@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC CB-201 (Trans 600)
+
+CODE C01
+Voyant : orange clignotant.
+Symptôme : déport de la bande vers la gauche.
+Cause probable : rouleau de renvoi désaligné.
+Action corrective : régler les tendeurs du rouleau de renvoi.
+Pièce de rechange : référence TE-60.
+
+CODE C02
+Voyant : rouge fixe.
+Symptôme : arrêt immédiat du convoyeur.
+Cause probable : arrêt d'urgence à câble déclenché.
+Action corrective : supprimer la cause puis réarmer le câble.
+Pièce de rechange : référence AU-01.

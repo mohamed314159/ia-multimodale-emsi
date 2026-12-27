@@ -1,0 +1,15 @@
+FICHE DE DIAGNOSTIC CB-204 (Lourd 1000)
+
+CODE C31
+Voyant : orange fixe.
+Symptôme : grincement régulier d'un rouleau.
+Cause probable : roulement de rouleau grippé.
+Action corrective : remplacer le rouleau porteur.
+Pièce de rechange : référence RP-100.
+
+CODE C32
+Voyant : rouge clignotant.
+Symptôme : déchirure en bord de bande.
+Cause probable : frottement contre le châssis.
+Action corrective : réparer la bande et recentrer.
+Pièce de rechange : référence KB-100.
