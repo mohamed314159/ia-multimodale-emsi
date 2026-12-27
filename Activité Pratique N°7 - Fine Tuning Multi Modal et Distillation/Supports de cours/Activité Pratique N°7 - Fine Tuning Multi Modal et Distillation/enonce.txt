@@ -1,0 +1,110 @@
+Activité Pratique N°7 - Fine Tuning Multi Modal et Distillation
+
+Publié le : 24/12/2026 09:53
+Points : 100
+Lien Classroom : https://classroom.google.com/c/ODg4NDYyMjQ3OTQ5/a/OTA0MTk4OTkwODgz/details
+
+Cette activité pratique a pour objectif de vous familiariser avec les concepts fondamentaux du , à travers un cas d’usage concret portant sur l’extraction automatique de données structurées au format JSON à partir d’images de factures.
+À l’issue de cette activité, vous serez capables de :
+Comprendre les différentes techniques de fine-tuning.
+Maîtriser les principes du SFT, de LoRA et de QLoRA.
+Préparer un dataset multimodal.
+Réaliser le fine-tuning d’un modèle vision-langage.
+Évaluer les performances d’un modèle avant et après son entraînement.
+Sauvegarder, recharger et exploiter un modèle fine-tuné.
+Comprendre les principes de la distillation de connaissances.
+Envisager l’intégration d’un modèle multimodal dans une architecture d’IA agentique.
+Partie 1 – Rappel des concepts fondamentaux du fine-tuning
+Pré-entraînement continu.
+Supervised Fine-Tuning (SFT).
+Apprentissage par préférences et par renforcement (RLHF, DPO, PPO).
+Full Fine-Tuning.
+Parameter-Efficient Fine-Tuning (PEFT).
+Gel des poids du modèle de base.
+Entraînement des matrices d’adaptation A et B.
+Réduction du nombre de paramètres entraînables.
+Quantification des poids du modèle de base en 4 bits (NF4).
+Réduction de la consommation de mémoire GPU (VRAM).
+Partie 2 – Fine-tuning multimodal pour l’extraction de donnéesCas d’usage
+Développer une solution permettant d’extraire automatiquement les informations d’une facture au format image et de générer un document JSON structuré.
+ — Qwen/Qwen2.5-VL-3B-Instruct
+
+Étapes à réaliser
+
+- Préparer l’environnement de développement et installer les dépendances.
+- Charger et explorer le dataset de factures.
+- Configurer le périphérique de calcul (CPU, CUDA ou MPS).
+- Préparer les jeux de données d’entraînement, de validation et de test.
+- Construire les prompts multimodaux.
+- Structurer les exemples autour des trois composantes image, prompt et completion.
+- Charger le modèle et son processeur multimodal avec AutoProcessor.Évaluer le modèle de base en utilisant le Prompt Engineering.Définir les métriques d’évaluation de l’extraction.
+- Configurer les adaptateurs LoRA en ciblant les modules q_proj et v_proj.
+- Configurer les hyperparamètres d’entraînement avec SFTConfig.Réaliser le fine-tuning avec SFTTrainer.
+- Visualiser et interpréter les courbes d’apprentissage.
+- Identifier le meilleur checkpoint et détecter un éventuel surapprentissage.
+- Évaluer le modèle après le fine-tuning.
+- Comparer les performances avant et après l’entraînement.
+- Sauvegarder et recharger les adaptateurs LoRA.
+- Tester le modèle sur de nouvelles factures.
+Métriques à analyser :
+Training Loss.
+Validation Loss.
+Learning Rate.
+Gradient Norm.
+Pourcentage de champs correctement extraits.
+Pourcentage de factures entièrement correctes.
+Conformité du format JSON.
+Avant le fine-tuning 
+Après le fine-tuning
+Gain de performance
+Ces résultats constituent une référence expérimentale. Vous devrez analyser et commenter vos propres résultats. 
+
+Partie 3 – Distillation de connaissances et optimisation des LLM
+
+Étudier le principe de transfert des connaissances d’un grand modèle professeur (), par exemple 72B, vers un modèle élève () plus compact, par exemple 3B.Les trois types de distillation
+Apprentissage à partir des réponses générées par le professeur.
+Apprentissage à partir des distributions de probabilités du professeur.
+Transfert des représentations intermédiaires du professeur vers l’élève.
+Comparaison des techniques à maîtriser
+Spécialiser un modèle sur une tâche ou un domaine.
+Réduire le nombre de paramètres à entraîner.
+Réduire la mémoire nécessaire au fine-tuning.
+Réduire la précision numérique des poids et l’empreinte mémoire.
+Transférer les capacités d’un modèle vers un modèle généralement plus compact et plus efficace.
+🚀 Partie 4 – Notebooks et intégration dans un projet d’IA agentique
+Deux versions du notebook accompagnent cette activité :
+Une version pédagogique détaillée, enrichie de cellules Markdown explicatives.
+Une version épurée contenant essentiellement le code Python.
+Technologies et bibliothèques utilisées
+Python et Jupyter Notebook.
+PyTorch.
+Hugging Face Transformers.
+PEFT et TRL.
+Datasets.
+Pillow.
+Pandas et Matplotlib.
+Environnements matériels
+CPU.
+GPU NVIDIA avec CUDA.
+GPU Apple Silicon avec MPS.
+Perspectives d’intégration
+Intégration du modèle multimodal fine-tuné dans une architecture d’IA agentique.
+Association avec un système de RAG multimodal.
+Extension à d’autres cas d’usage métier, notamment l’analyse d’images et de captures d’écran d’équipements en panne pour l’assistance au diagnostic.
+Travail demandé
+
+- Visionner attentivement la vidéo et reproduire les différentes étapes du TP.
+- Exécuter et comprendre l’ensemble des cellules du notebook.
+- Expliquer le rôle des principaux hyperparamètres du fine-tuning.
+- Comparer les performances du modèle avant et après le fine-tuning.
+- Analyser et interpréter les courbes d’apprentissage.
+- Tester le modèle fine-tuné sur de nouvelles images de factures.
+- Identifier les erreurs d’extraction et proposer des pistes d’amélioration.
+- Expliquer les différences entre le fine-tuning, LoRA, QLoRA, la quantification et la distillation. 
+
+Livrables attendus:
+Le notebook Jupyter exécuté, commenté et complété.
+Les graphiques représentant l’historique d’entraînement.
+Un tableau comparatif des performances avant et après le fine-tuning.
+Des exemples de prédictions sur de nouvelles factures.
+Un compte rendu synthétique présentant les résultats obtenus, leur interprétation, les difficultés rencontrées et les améliorations proposées.
