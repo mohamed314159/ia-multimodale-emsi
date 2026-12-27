@@ -1,0 +1,4 @@
+# Poids des modèles (plusieurs Go, régénérés par les notebooks)
+modele_fusionne/
+checkpoints/
+adaptateur/*.safetensors

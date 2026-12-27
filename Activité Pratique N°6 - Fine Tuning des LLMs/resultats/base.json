@@ -1,0 +1,76 @@
+{
+  "modele": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "torch.bfloat16",
+  "scores": {
+    "json_valide": 0.2857142857142857,
+    "categorie": 0.14285714285714285,
+    "priorite": 0.14285714285714285,
+    "bloquant": 0.2857142857142857,
+    "exact": 0.0
+  },
+  "details": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "obtenu": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Ajouter la pagination sur la liste des commandes\"\n}\n```",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "obtenu": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "obtenu": "```json\n{\n  \"categorie\": \"redaction\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "obtenu": "```json\n{\n  \"categorie\": \"analyse_donnees\",\n  \"priorite\": \"haute\",\n  \"bloquant\": false,\n  \"description\": \"Comparer les ventes par région sur les douze derniers mois\"\n}\n```",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "obtenu": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Déclaration des notes de frais pour le déplacement à Lyon\"\n}\n```",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "obtenu": "{\n  \"categorie\": \"support_client\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "obtenu": "{\n  \"categorie\": \"reunion\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Recherche d'un restaurant pour une réunion prochaine à proximité de la gare.\"\n}",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      }
+    }
+  ]
+}

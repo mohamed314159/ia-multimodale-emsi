@@ -1,0 +1,17 @@
+Activité Pratique N° 6 - Fine Tuning des LLMs
+
+Publié le : 10/12/2026 16:15
+Points : 100
+Lien Classroom : https://classroom.google.com/c/ODg4NDYyMjQ3OTQ5/a/ODI2OTk0ODg3NzI3/details
+
+Objectif
+Adapter le modèle Qwen/Qwen2.5-1.5B-Instruct à une tâche de classification par fine-tuning avec LoRA. À partir d’une description de tâche en texte libre, le modèle doit produire un objet JSON contenant trois champs : category, priorite et bloquant.
+Le fichier train.jsonl est utilisé pour l’entraînement et le fichier validation.jsonl pour l’évaluation avant et après le fine-tuning.
+Étape 1 — Évaluation du modèle de base
+Charger le modèle Qwen/Qwen2.5-1.5B-Instruct.
+Évaluer ses performances de classification sur validation.jsonl afin d’obtenir un résultat de référence.
+Étape 2 — Fine-tuning SFT avec LoRA
+Entraîner un adaptateur LoRA sur train.jsonl à partir du modèle de base.
+Enregistrer l’adaptateur entraîné, puis le recharger avec le modèle de base.
+Évaluer le modèle adapté sur validation.jsonl avec les mêmes critères qu’à l’étape 1, puis comparer les résultats.
+Fusionner l’adaptateur LoRA avec le modèle de base et sauvegarder le modèle fusionné.
